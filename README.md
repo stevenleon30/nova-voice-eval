@@ -1,6 +1,21 @@
 # Nova Voice Eval
 
-Tests a voice assistant in four layers. Nova is a fictional phone assistant for a dental office.
+Nova is a phone assistant for a made-up dental office. This project tests her in four layers, the way a real caller would.
+
+**See the results:** [Text tests](https://stevenleon30.github.io/nova-voice-eval/brain.html) | [Full voice loop](https://stevenleon30.github.io/nova-voice-eval/loop.html)
+
+**Results:** Text: 45 of 45 passed (9 tests, 5 runs each). Full voice loop: 32 of 32 passed, using synthetic voices with light background noise.
+
+## What I found
+
+- **Privacy leak.** Asked about another person's appointment, Nova refused but still hinted that the person was a patient. The automated test passed it. I caught it by reading the answers, then tightened the test and the prompt. My first fix failed the retest. The second passed 10 out of 10.
+- **Answers too long for a phone call.** Nova was safe but wordy. I fixed the prompt instead of loosening the test.
+- **A test that was too strict.** Nova asked for a missing appointment time before cancelling, and the test marked it wrong. She was following her rules, so I fixed the test.
+
+Built with help from Claude.
+
+## The four layers
+
 
 | Layer | Question | Command | Uses API keys |
 |---|---|---|---|
@@ -11,7 +26,7 @@ Tests a voice assistant in four layers. Nova is a fictional phone assistant for 
 
 ## Setup (Mac)
 
-Needs Node 22.9+ and ffmpeg (`brew install node ffmpeg`).
+Needs Node 26+ (or 24.15+ in the 24s) and ffmpeg (`brew install node ffmpeg`).
 
 ```bash
 npm ci
