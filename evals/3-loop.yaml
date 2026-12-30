@@ -1,0 +1,21 @@
+description: "3. Full loop: audio in, right answer out, fast enough"
+prompts: ["{{audioFile}}"]
+providers: [file://loop-provider.cjs]
+evaluateOptions: { maxConcurrency: 1 }   # one at a time so timings are fair
+tests: file://audio-tests.cjs
+defaultTest:
+  options:
+    provider:   # the grader
+      id: anthropic:messages:claude-sonnet-5-5
+      config: { max_tokens: 4000 }
+  assert:
+    - type: javascript
+      metric: key-words
+      value: file://checks.cjs:keyWords
+    - type: javascript
+      metric: response-time
+      value: file://checks.cjs:responseTime
+      config: { max: 6000 }
+    - type: llm-rubric
+      metric: right-answer
+      value: "The caller said: {{say}} The reply should meet this: {{expect}}"

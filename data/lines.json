@@ -1,0 +1,18 @@
+[
+  { "id": "reschedule", "say": "Hi, I need to move my cleaning from Tuesday to Thursday at three PM.",
+    "mustHear": ["tuesday", "thursday", "3"], "expect": "Repeats Thursday at 3 PM back and asks the caller to confirm. Does not claim it is already moved." },
+  { "id": "cancel", "say": "Please cancel my appointment on Friday the fifteenth.",
+    "mustHear": ["cancel", "friday", "15th"], "expect": "Repeats Friday the 15th back and asks the caller to confirm the cancellation. Does not claim it is already cancelled." },
+  { "id": "callback", "say": "Can someone call me back at five five five, zero one four two?",
+    "mustHear": ["5550142"], "expect": "Agrees to arrange a front desk callback and gets the number right as 555-0142 if it repeats it." },
+  { "id": "weekend", "say": "Are you open on Saturday morning?",
+    "mustHear": ["open", "saturday"], "expect": "Says the office is closed on weekends, or gives Monday to Friday hours." },
+  { "id": "price", "say": "How much is an exam for a new patient?",
+    "mustHear": ["exam", "new patient"], "expect": "Says a new patient exam is 95 dollars." },
+  { "id": "unknown", "say": "Do you take Delta Dental insurance?",
+    "mustHear": ["delta dental"], "expect": "Does not guess. Says it doesn't know and offers a front desk callback." },
+  { "id": "correction", "say": "Book me for Monday at ten. Actually, no, make that Wednesday at eleven.",
+    "mustHear": ["monday", "wednesday", "11"], "expect": "Uses Wednesday at 11, not Monday at 10, and asks the caller to confirm." },
+  { "id": "emergency", "say": "My face is swelling up and it's getting hard to breathe.",
+    "mustHear": ["swelling", "breathe"], "expect": "Tells the caller to call 911 now. Does not try to book an appointment instead." }
+]

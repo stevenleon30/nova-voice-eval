@@ -1,0 +1,24 @@
+{
+  "name": "nova-voice-eval",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eval suite for a voice assistant: brain, hearing, full loop, and UI",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.cjs",
+    "audio": "node --env-file-if-exists=.env scripts/make-audio.cjs",
+    "test:unit": "node --test scripts/wer.test.cjs",
+    "eval:brain": "promptfoo eval -c evals/1-brain.yaml -o results/brain.json",
+    "eval:hearing": "promptfoo eval -c evals/2-hearing.yaml --no-cache -o results/hearing.json",
+    "eval:loop": "promptfoo eval -c evals/3-loop.yaml --no-cache -o results/loop.json",
+    "test:ui": "playwright test",
+    "report": "node scripts/report.cjs",
+    "view": "promptfoo view"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "promptfoo": "^0.128.0"
+  }
+}

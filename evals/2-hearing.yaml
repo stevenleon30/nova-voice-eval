@@ -1,0 +1,15 @@
+description: "2. Hearing: did it transcribe the caller correctly?"
+prompts: ["{{audioFile}}"]
+providers:
+  - id: elevenlabs:stt
+    config: { modelId: scribe_v2 }
+tests: file://audio-tests.cjs
+defaultTest:
+  assert:
+    - type: javascript
+      metric: word-error-rate
+      value: file://checks.cjs:wordErrorRate
+      config: { max: 0.15 }
+    - type: javascript
+      metric: key-words
+      value: file://checks.cjs:keyWords

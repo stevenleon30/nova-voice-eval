@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Nova Voice</title>
+<style>
+  body { font: 18px/1.5 system-ui; max-width: 34rem; margin: 12vh auto; padding: 0 1.25rem; color: #17252b; background: #f5f8f7; }
+  button { font: inherit; font-weight: 600; padding: .8rem 1.4rem; border: 0; border-radius: .6rem; background: #0b6b5d; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  dt { font-weight: 600; margin-top: 1rem; } dd { margin: 0; }
+</style>
+<h1>Talk to Nova</h1>
+<p>The phone assistant for Brightside Dental (a made-up office).</p>
+<button id="mic">Start talking</button>
+<p role="status" id="status">Ready</p>
+<dl><dt>You said</dt><dd id="heard" data-testid="heard"></dd><dt>Nova said</dt><dd id="reply" data-testid="reply"></dd></dl>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let recorder, stream;
+  const idle = (msg) => { $('mic').textContent = 'Start talking'; $('mic').disabled = false; $('status').textContent = msg; };
+  $('mic').onclick = async () => {
+    if (recorder?.state === 'recording') return recorder.stop();
+    $('mic').disabled = true;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch { return idle('Microphone is blocked. Allow it in your browser settings, then try again.'); }
+    const chunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (e) => chunks.push(e.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      $('mic').disabled = true; $('status').textContent = 'Thinking...';
+      try {
+        const name = recorder.mimeType.includes('mp4') ? 'caller.mp4' : 'caller.webm';
+        const res = await fetch('/api/turn', { method: 'POST', headers: { 'x-file-name': name }, body: new Blob(chunks) });
+        if (!res.ok) throw new Error();
+        const turn = await res.json();
+        $('heard').textContent = turn.heard; $('reply').textContent = turn.reply;
+        idle('Ready');
+        if (turn.audio) new Audio('data:audio/mpeg;base64,' + turn.audio).play().catch(() => {});
+      } catch { idle('Something went wrong. Please try again.'); }
+    };
+    recorder.start();
+    $('mic').textContent = 'Stop'; $('mic').disabled = false; $('status').textContent = 'Listening...';
+  };
+</script>
+</html>
