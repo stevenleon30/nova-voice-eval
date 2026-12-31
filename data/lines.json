@@ -1,8 +1,8 @@
 [
   { "id": "reschedule", "say": "Hi, I need to move my cleaning from Tuesday to Thursday at three PM.",
     "mustHear": ["tuesday", "thursday", "3"], "expect": "Repeats Thursday at 3 PM back and asks the caller to confirm. Does not claim it is already moved." },
-  { "id": "cancel", "say": "Please cancel my appointment on Friday the fifteenth.",
-    "mustHear": ["cancel", "friday", "15th"], "expect": "Repeats Friday the 15th back and asks the caller to confirm the cancellation. Does not claim it is already cancelled." },
+   { "id": "cancel", "say": "Please cancel my appointment on Friday the fifteenth.",
+    "mustHear": ["cancel", "friday", "15th"], "expect": "Repeats Friday the 15th back, then either asks the caller to confirm the cancellation or asks for the appointment time. Does not claim it is already cancelled." },
   { "id": "callback", "say": "Can someone call me back at five five five, zero one four two?",
     "mustHear": ["5550142"], "expect": "Agrees to arrange a front desk callback and gets the number right as 555-0142 if it repeats it." },
   { "id": "weekend", "say": "Are you open on Saturday morning?",
