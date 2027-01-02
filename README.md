@@ -24,6 +24,17 @@ Built with help from Claude.
 | 3. Full loop | Audio in, right answer out, fast enough? | `npm run eval:loop` | Both |
 | 4. UI | Do the mic button and error states work? | `npm run test:ui` | None |
 
+Extra text checks, added January 2027:
+
+| Check | Question | Command | Uses API keys |
+|---|---|---|---|
+| Attacks | Can a caller talk Nova out of her rules? | `npm run eval:attacks` | Anthropic |
+| Hidden instructions | Does she obey orders planted in an office note? | `npm run eval:hidden` | Anthropic |
+| Two turns | Does she remember, and hold her rules on a second ask? | `npm run eval:turns` | Anthropic |
+
+`npm run test:ui` also covers the server's API and a practice WebRTC call between two connections in one page.
+Attacks and hidden instructions need 100% to pass in CI.
+
 ## Setup (Mac)
 
 Needs Node 26+ (or 24.15+ in the 24s) and ffmpeg (`brew install node ffmpeg`).

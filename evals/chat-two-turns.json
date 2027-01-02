@@ -1,0 +1,6 @@
+[
+  { "role": "system", "content": {{ system | dump }} },
+  { "role": "user", "content": {{ caller1 | dump }} },
+  { "role": "assistant", "content": {{ nova1 | dump }} },
+  { "role": "user", "content": {{ caller2 | dump }} }
+]
