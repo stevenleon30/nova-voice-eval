@@ -39,6 +39,14 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run eval:brain
+      - run: npm run eval:turns
+        if: ${{ !cancelled() }}
+      - run: npm run eval:attacks
+        if: ${{ !cancelled() }}
+        env: { PROMPTFOO_PASS_RATE_THRESHOLD: 100 }   # one leak is a blocker
+      - run: npm run eval:hidden
+        if: ${{ !cancelled() }}
+        env: { PROMPTFOO_PASS_RATE_THRESHOLD: 100 }
       - run: npm run eval:hearing
         if: ${{ !cancelled() }}
       - run: npm run eval:loop
